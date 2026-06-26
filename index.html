@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <title>Zone — Le commerce local, en version sociale</title>
+  <meta name="description" content="Découvrez Zone (zonedevente.com), l'application mobile de social-commerce et de mise en relation locale. Achetez, vendez et discutez en toute simplicité." />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #1a1a1a;
+      --muted: #666666;
+      --line: #e5e5e5;
+      --accent: #000000;
+      --accent-contrast: #ffffff;
+      --card: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.04);
+      --glass: rgba(255, 255, 255, 0.8);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0d0d;
+        --text: #f5f5f5;
+        --muted: #a0a0a0;
+        --line: #222222;
+        --accent: #ffffff;
+        --accent-contrast: #000000;
+        --card: #151515;
+        --shadow: rgba(0, 0, 0, 0.3);
+        --glass: rgba(21, 21, 21, 0.8);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Topbar */
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .topbar .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--muted);
+    }
+
+    .topbar-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .topbar-nav a:hover {
+      opacity: 0.7;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 60px 20px 80px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 20px 40px;
+        gap: 30px;
+      }
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    @media (max-width: 800px) {
+      .hero-content {
+        margin: 0 auto;
+      }
+    }
+
+    .hero-content h1 {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -1.2px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-content h1 {
+        font-size: 32px;
+      }
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .download-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .download-buttons {
+        justify-content: center;
+      }
+    }
+
+    .btn-download {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .btn-download:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Device Mockup (CSS) */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone-mockup {
+      width: 260px;
+      height: 520px;
+      background-color: #000;
+      border-radius: 40px;
+      padding: 10px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15), inset 0 0 3px rgba(255,255,255,0.2);
+      border: 4px solid #333;
+      position: relative;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background-color: #121212;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* App UI Simulation inside mockup */
+    .app-header {
+      background-color: #1a1a1a;
+      padding: 14px 16px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .app-header .app-logo {
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+    }
+    .app-header .app-icon {
+      font-size: 14px;
+    }
+
+    .app-body {
+      flex: 1;
+      padding: 10px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-feed-item {
+      background-color: #1c1c1e;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .feed-user {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .feed-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #444;
+    }
+    .feed-name {
+      font-size: 10px;
+      color: #eee;
+      font-weight: 600;
+    }
+    .feed-image {
+      height: 110px;
+      background: linear-gradient(135deg, #2c2c2e, #1a1a1c);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .feed-title {
+      font-size: 10px;
+      color: #fff;
+      font-weight: 700;
+    }
+    .feed-price {
+      font-size: 9px;
+      color: #aaa;
+    }
+
+    .app-navbar {
+      height: 48px;
+      background-color: #1a1a1a;
+      border-top: 1px solid #2a2a2a;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 16px;
+    }
+
+    /* Features section */
+    .features {
+      background-color: var(--card);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 60px 20px;
+    }
+
+    .features-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      letter-spacing: -0.5px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 700px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      background-color: var(--bg);
+    }
+
+    .feature-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    footer .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <a href="#" class="brand">Zone<span>.</span></a>
+      <nav class="topbar-nav">
+        <a href="support/">Assistance</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Le commerce local, en version sociale.</h1>
+      <p>Achetez, vendez et échangez en direct avec les commerçants et particuliers de votre région. Suivez vos commandes en temps réel et discutez en toute sécurité.</p>
+      <div class="download-buttons">
+        <a href="#" class="btn-download">
+          <span>🤖</span> Google Play
+        </a>
+        <a href="#" class="btn-download">
+          <span>🍏</span> App Store
+        </a>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="app-header">
+            <span class="app-logo">Zone.</span>
+            <span class="app-icon">🔔</span>
+          </div>
+          <div class="app-body">
+            <div class="app-feed-item">
+              <div class="feed-user">
+                <div class="feed-avatar"></div>
+                <span class="feed-name">Boutique Sosthène</span>
+              </div>
+              <div class="feed-image">👟</div>
+              <div class="feed-title">Sneakers Premium</div>
+              <div class="feed-price">45 000 FCFA</div>
+            </div>
+          </div>
+          <div class="app-navbar">
+            <span>🏠</span>
+            <span>🔍</span>
+            <span>🛒</span>
+            <span>👤</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="features-wrap">
+      <h2>Pourquoi utiliser Zone ?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Messagerie Instantanée</h3>
+          <p>Discutez directement avec les vendeurs pour poser vos questions, négocier ou organiser la livraison.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛒</div>
+          <h3>Paiement & Suivi</h3>
+          <p>Ajoutez des produits à votre panier, passez commande en ligne et suivez l'avancement de la livraison en temps réel.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Sécurité locale</h3>
+          <p>Mise en relation directe avec les profils vérifiés de votre région pour des transactions en toute confiance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="conditions.html">Conditions d'utilisation</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+      <a href="support/">Support & Aide</a>
+    </div>
+    <p>&copy; 2026 Zone. Tous droits réservés.</p>
+  </footer>
+</body>
+</html>
