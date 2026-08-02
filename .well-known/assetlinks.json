@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sosthene.zone",
+      "sha256_cert_fingerprints": [
+        "A2:07:85:84:51:98:E9:D4:1A:87:73:DA:66:60:14:F9:79:57:08:CD:BE:E5:7A:C9:83:29:EE:3E:A6:15:77:BE"
+      ]
+    }
+  }
+]

@@ -1,0 +1,5 @@
+# Résidus de compilation Xcode déposés ici par erreur — sans rapport avec le
+# site statique, et sans intérêt en ligne.
+build/
+
+.DS_Store

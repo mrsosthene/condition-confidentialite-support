@@ -1,0 +1,10 @@
+# Routage des segments dynamiques (format Cloudflare Pages / Netlify).
+#
+# /post/123 n'est pas un fichier : sans cette règle, l'hébergeur renvoie 404 et
+# le destinataire d'un lien partagé tombe sur une page d'erreur au lieu d'être
+# invité à installer l'application.
+#
+# Le code 200 est une réécriture, pas une redirection : l'URL affichée reste
+# /post/123, ce qui est indispensable — la page y lit l'identifiant, et iOS
+# comme Android vérifient le chemin d'origine pour décider d'ouvrir l'app.
+/post/*  /post/index.html  200

@@ -1,0 +1,23 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9SR7RK3248.com.sosthene.zone"],
+        "components": [
+          {
+            "/": "/post/*",
+            "comment": "Publication partagée : ouvre la fiche dans l'application."
+          },
+          {
+            "/": "/support",
+            "comment": "Page de support."
+          },
+          {
+            "/": "/support/*",
+            "comment": "Page de support."
+          }
+        ]
+      }
+    ]
+  }
+}

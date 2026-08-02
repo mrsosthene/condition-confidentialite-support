@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone — Ouvrir la publication</title>
+    <link rel="icon" href="/favicon.png">
+    <meta name="robots" content="noindex">
+
+    <!-- Aperçu affiché par WhatsApp, Facebook, iMessage… lorsqu'on partage le lien. -->
+    <meta property="og:title" content="Une publication sur Zone">
+    <meta property="og:description" content="Ouvrez ce lien dans l'application Zone.">
+    <meta property="og:image" content="https://zonedevente.com/favicon.png">
+    <meta property="og:type" content="website">
+
+    <style>
+        :root {
+            --fond: #151515;
+            --texte: #ffffff;
+            --secondaire: rgba(255, 255, 255, .62);
+            --bordure: rgba(255, 255, 255, .16);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            text-align: center;
+        }
+
+        main { max-width: 380px; width: 100%; }
+
+        h1 { font-size: 22px; font-weight: 600; margin: 0 0 10px; }
+
+        p { color: var(--secondaire); font-size: 15px; line-height: 1.5; margin: 0 0 28px; }
+
+        .logo { width: 96px; height: auto; margin-bottom: 28px; }
+
+        .bouton {
+            display: block;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 14px;
+            border: 1px solid var(--bordure);
+            background: #ffffff;
+            color: #151515;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .bouton.secondaire { background: transparent; color: var(--texte); }
+
+        .discret {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--secondaire);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <img class="logo" src="/favicon.png" alt="Zone">
+        <h1>Ouvrir dans l'application Zone</h1>
+        <p id="message">Installez Zone pour consulter cette publication.</p>
+
+        <a class="bouton" id="lien-store" href="#">Télécharger l'application</a>
+        <a class="bouton secondaire" id="lien-app" href="#">J'ai déjà l'application</a>
+
+        <a class="discret" href="/">Découvrir Zone</a>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Identifiant de la fiche App Store (bundle com.sosthene.zone).
+            var ID_APP_STORE = '6759716066';
+
+            var PAQUET_ANDROID = 'com.sosthene.zone';
+            var PLAY = 'https://play.google.com/store/apps/details?id=' + PAQUET_ANDROID;
+            // Sans code pays, Apple redirige le visiteur vers la boutique de
+            // son propre pays : le lien reste valable hors du Sénégal.
+            var APP_STORE = 'https://apps.apple.com/app/id' + ID_APP_STORE;
+
+            var ua = navigator.userAgent || '';
+            var estAndroid = /android/i.test(ua);
+            var estIOS = /iPad|iPhone|iPod/.test(ua) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+            // L'identifiant se lit dans le chemin (/post/123). On accepte aussi
+            // ?id=123, utile si l'hébergeur ne sait pas router les segments
+            // dynamiques vers cette page.
+            var correspondance = location.pathname.match(/\/post\/(\d+)/);
+            var idPublication = correspondance
+                ? correspondance[1]
+                : new URLSearchParams(location.search).get('id');
+
+            var lienStore = document.getElementById('lien-store');
+            var lienApp = document.getElementById('lien-app');
+            var message = document.getElementById('message');
+
+            var urlStore = estIOS ? APP_STORE : PLAY;
+            lienStore.href = urlStore;
+
+            if (estAndroid && idPublication) {
+                // Sur Android, une URL intent:// tente d'ouvrir l'application et
+                // bascule d'elle-même vers le Play Store si elle est absente.
+                // C'est plus fiable qu'un lien https, que le navigateur se
+                // contenterait de recharger dans cette même page.
+                lienApp.href = 'intent://zonedevente.com/post/' + idPublication +
+                    '#Intent;scheme=https;package=' + PAQUET_ANDROID +
+                    ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+            } else if (idPublication) {
+                // Sur iOS, recharger le lien universel laisse une seconde chance
+                // au système de l'intercepter — notamment depuis les navigateurs
+                // intégrés de Facebook ou Instagram, qui ne le font pas au
+                // premier chargement.
+                lienApp.href = 'https://zonedevente.com/post/' + idPublication;
+            } else {
+                lienApp.style.display = 'none';
+            }
+
+            if (!estAndroid && !estIOS) {
+                message.textContent =
+                    'Cette publication s’ouvre dans l’application mobile Zone, ' +
+                    'disponible sur Android et iPhone.';
+                lienApp.style.display = 'none';
+            }
+
+            // Aucune redirection automatique : les navigateurs la bloquent
+            // souvent sans interaction, et un renvoi immédiat vers le store
+            // empêcherait celui qui a déjà l'application de la rouvrir.
+        })();
+    </script>
+</body>
+
+</html>
